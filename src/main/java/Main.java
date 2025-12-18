@@ -137,24 +137,36 @@ public class Main {
 
     // Lab3
     lab3.Translator t = new Translator();
-    try {
-      t.loadDictionary("dict.txt");
-    } catch (Exception e) {
-      JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-      return;
-    }
+    JButton loadDict = new JButton("Load Dictionary");
+
+    loadDict.addActionListener(
+        e -> {
+          JFileChooser fileChooser = new JFileChooser();
+          int result = fileChooser.showOpenDialog(null);
+          if (result == JFileChooser.APPROVE_OPTION) {
+            try {
+              t.loadDictionary(fileChooser.getSelectedFile().getAbsolutePath());
+              JOptionPane.showMessageDialog(null, "Dictionary loaded successfully!");
+            } catch (Exception ex) {
+              JOptionPane.showMessageDialog(
+                  null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+          }
+        });
+
     JTextArea input = new JTextArea(5, 40);
     input.setText("My dog look forward to take off from New York.");
     JTextArea tlOutput = new JTextArea(5, 40);
     tlOutput.setEditable(false);
 
     JButton translate = new JButton("Translate");
-
     translate.addActionListener(e -> tlOutput.setText(t.translate(input.getText())));
 
     JPanel panel = new JPanel();
     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
+    panel.add(loadDict);
+    panel.add(Box.createVerticalStrut(8));
     panel.add(new JLabel("Input:"));
     panel.add(new JScrollPane(input));
     panel.add(Box.createVerticalStrut(8));
@@ -164,7 +176,6 @@ public class Main {
     panel.add(new JScrollPane(tlOutput));
 
     lab3Panel.add(panel);
-
     // Lab4
 
     JTextArea taskoutput = new JTextArea(12, 50);

@@ -2,3 +2,61 @@
 *build/
 *app/
 *bin/
+# Core LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# Bibliography
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# Index / glossaries
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+
+# Beamer
+*.nav
+*.snm
+*.vrb
+
+# Latexmk / arara
+latexmkrc
+*.lg
+*.dvi
+*.ps
+
+# TikZ / pgfplots
+*.toc
+*.maf
+*.mp
+*.mpx
+
+# Listings
+*.lol
+
+# Editor / OS junk
+*.swp
+*.swo
+*.DS_Store
+*.bak
+*~
+
+# PDFs (uncomment if you build locally and don't commit output)
+# *.pdf
