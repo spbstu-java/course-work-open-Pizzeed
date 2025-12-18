@@ -170,12 +170,42 @@ public class Main {
     JTextArea taskoutput = new JTextArea(12, 50);
     taskoutput.setEditable(false);
 
+    JTextField numsInput = new JTextField(30);
+    numsInput.setToolTipText("Введите числа через запятую, например: 1,2,3,4");
+
+    JTextField stringsInput = new JTextField(30);
+    stringsInput.setToolTipText("Введите строки через запятую, например: apple,banana,apricot");
+
     JButton run = new JButton("Run tasks");
 
     run.addActionListener(
         e -> {
+          String numsText = numsInput.getText().trim();
+          String stringsText = stringsInput.getText().trim();
+
           List<Integer> nums = Arrays.asList(1, 2, 3, 2, 4, 5);
           List<String> strings = Arrays.asList("apple", "banana", "apricot");
+
+          try {
+            if (numsText.isEmpty()) {
+              nums = Arrays.asList();
+            } else {
+              nums =
+                  Arrays.stream(numsText.split(","))
+                      .map(String::trim)
+                      .map(Integer::parseInt)
+                      .toList();
+            }
+          } catch (NumberFormatException ex) {
+            taskoutput.setText("Ошибка: некорректный формат чисел.");
+            return;
+          }
+
+          if (stringsText.isEmpty()) {
+            strings = Arrays.asList();
+          } else {
+            strings = Arrays.stream(stringsText.split(",")).map(String::trim).toList();
+          }
 
           StringBuilder sb = new StringBuilder();
           sb.append("Среднее: ").append(lab4.Tasks.average(nums)).append('\n');
@@ -190,6 +220,13 @@ public class Main {
           taskoutput.setText(sb.toString());
         });
 
+    lab4Panel.setLayout(new BoxLayout(lab4Panel, BoxLayout.Y_AXIS));
+    lab4Panel.add(new JLabel("Введите числа:"));
+    numsInput.setText("1, 2, 3, 2, 4, 5");
+    lab4Panel.add(numsInput);
+    lab4Panel.add(new JLabel("Введите строки:"));
+    stringsInput.setText("apple, banana, apricot");
+    lab4Panel.add(stringsInput);
     lab4Panel.add(run);
     lab4Panel.add(Box.createVerticalStrut(8));
     lab4Panel.add(new JScrollPane(taskoutput));
