@@ -137,24 +137,36 @@ public class Main {
 
     // Lab3
     lab3.Translator t = new Translator();
-    try {
-      t.loadDictionary("dict.txt");
-    } catch (Exception e) {
-      JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-      return;
-    }
+    JButton loadDict = new JButton("Load Dictionary");
+
+    loadDict.addActionListener(
+        e -> {
+          JFileChooser fileChooser = new JFileChooser();
+          int result = fileChooser.showOpenDialog(null);
+          if (result == JFileChooser.APPROVE_OPTION) {
+            try {
+              t.loadDictionary(fileChooser.getSelectedFile().getAbsolutePath());
+              JOptionPane.showMessageDialog(null, "Dictionary loaded successfully!");
+            } catch (Exception ex) {
+              JOptionPane.showMessageDialog(
+                  null, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+          }
+        });
+
     JTextArea input = new JTextArea(5, 40);
     input.setText("My dog look forward to take off from New York.");
     JTextArea tlOutput = new JTextArea(5, 40);
     tlOutput.setEditable(false);
 
     JButton translate = new JButton("Translate");
-
     translate.addActionListener(e -> tlOutput.setText(t.translate(input.getText())));
 
     JPanel panel = new JPanel();
     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
+    panel.add(loadDict);
+    panel.add(Box.createVerticalStrut(8));
     panel.add(new JLabel("Input:"));
     panel.add(new JScrollPane(input));
     panel.add(Box.createVerticalStrut(8));
@@ -164,18 +176,47 @@ public class Main {
     panel.add(new JScrollPane(tlOutput));
 
     lab3Panel.add(panel);
-
     // Lab4
 
     JTextArea taskoutput = new JTextArea(12, 50);
     taskoutput.setEditable(false);
 
+    JTextField numsInput = new JTextField(30);
+    numsInput.setToolTipText("Введите числа через запятую, например: 1,2,3,4");
+
+    JTextField stringsInput = new JTextField(30);
+    stringsInput.setToolTipText("Введите строки через запятую, например: apple,banana,apricot");
+
     JButton run = new JButton("Run tasks");
 
     run.addActionListener(
         e -> {
+          String numsText = numsInput.getText().trim();
+          String stringsText = stringsInput.getText().trim();
+
           List<Integer> nums = Arrays.asList(1, 2, 3, 2, 4, 5);
           List<String> strings = Arrays.asList("apple", "banana", "apricot");
+
+          try {
+            if (numsText.isEmpty()) {
+              nums = Arrays.asList();
+            } else {
+              nums =
+                  Arrays.stream(numsText.split(","))
+                      .map(String::trim)
+                      .map(Integer::parseInt)
+                      .toList();
+            }
+          } catch (NumberFormatException ex) {
+            taskoutput.setText("Ошибка: некорректный формат чисел.");
+            return;
+          }
+
+          if (stringsText.isEmpty()) {
+            strings = Arrays.asList();
+          } else {
+            strings = Arrays.stream(stringsText.split(",")).map(String::trim).toList();
+          }
 
           StringBuilder sb = new StringBuilder();
           sb.append("Среднее: ").append(lab4.Tasks.average(nums)).append('\n');
@@ -190,6 +231,13 @@ public class Main {
           taskoutput.setText(sb.toString());
         });
 
+    lab4Panel.setLayout(new BoxLayout(lab4Panel, BoxLayout.Y_AXIS));
+    lab4Panel.add(new JLabel("Введите числа:"));
+    numsInput.setText("1, 2, 3, 2, 4, 5");
+    lab4Panel.add(numsInput);
+    lab4Panel.add(new JLabel("Введите строки:"));
+    stringsInput.setText("apple, banana, apricot");
+    lab4Panel.add(stringsInput);
     lab4Panel.add(run);
     lab4Panel.add(Box.createVerticalStrut(8));
     lab4Panel.add(new JScrollPane(taskoutput));
